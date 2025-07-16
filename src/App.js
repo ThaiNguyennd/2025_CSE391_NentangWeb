@@ -1,23 +1,17 @@
-import logo from './logo.svg';
-import './App.css';
+import ExOneComponent from "./components/bt1/ExOneComponent";
+import ExTwoComponent from "./components/bt2/ExTwoComponent";
+import ExThreeComponent from "./components/bt3/ExThreeComponent";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="bg-white w-full h-full">
+      <div className="mt-10 px-20">
+        <ExOneComponent></ExOneComponent>
+        <div className=" mt-10 mb-32">
+          <ExTwoComponent></ExTwoComponent>
+        </div>
+        <ExThreeComponent></ExThreeComponent>
+      </div>
     </div>
   );
 }
