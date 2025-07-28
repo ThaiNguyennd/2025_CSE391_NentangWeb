@@ -1,60 +1,51 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản lý sinh viên</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <title>Quản lý Sinh viên</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="container">
+    <h2>Quản lý Sinh viên</h2>
+    <form id="studentForm">
+      <input type="hidden" id="index" />
 
-  <nav class="navbar">
-    <h1>Quản lý sinh viên</h1>
-  </nav>
+      <label>Họ tên:</label>
+      <input type="text" id="name" required />
 
-  <div class="main-content">
-    <form class="form">
-      <h2>Thêm sinh viên</h2>
-      <label for="name">Họ tên:</label>
-      <input type="text" id="name" name="name" />
+      <label>Email:</label>
+      <input type="email" id="email" required />
 
-      <label for="age">Tuổi:</label>
-      <input type="number" id="age" name="age" />
+      <label>Giới tính:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" value="Nam" checked> Nam</label>
+        <label><input type="radio" name="gender" value="Nữ"> Nữ</label>
+        <label><input type="radio" name="gender" value="Khác"> Khác</label>
+      </div>
 
-      <label for="class">Lớp:</label>
-      <input type="text" id="class" name="class" />
+      <label>Ngày sinh:</label>
+      <input type="date" id="dob" required />
 
-      <button type="submit">Thêm</button>
+      <button type="submit">Lưu sinh viên</button>
     </form>
 
-    <div class="table-container">
-      <h2>Danh sách sinh viên</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>STT</th>
-            <th>Họ tên</th>
-            <th>Tuổi</th>
-            <th>Lớp</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Nguyễn Văn A</td>
-            <td>20</td>
-            <td>12A1</td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Trần Thị B</td>
-            <td>21</td>
-            <td>12A2</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <p id="message"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Họ tên</th>
+          <th>Email</th>
+          <th>Giới tính</th>
+          <th>Ngày sinh</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
   </div>
 
+  <script src="main.js"></script>
 </body>
 </html>
