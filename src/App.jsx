@@ -1,66 +1,75 @@
-import { useState } from "react";
-import { transactionData } from "./data";
-import Header from "./components/Header";
+import { useState, useEffect } from "react";
+import initialStudents from "./data";
+import StudentTable from "./components/StudentTable";
+import StudentForm from "./components/StudentForm";
 import SearchBar from "./components/SearchBar";
-import TransactionForm from "./components/TransactionForm";
-import TransactionTable from "./components/TransactionTable";
-import Pagination from "./components/Pagination";
 
 function App() {
-  const [data, setData] = useState(transactionData);
+  const [students, setStudents] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [showForm, setShowForm] = useState(false);
-  const [selected, setSelected] = useState([]);
-  const [page, setPage] = useState(1);
-  const pageSize = 5;
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingStudent, setEditingStudent] = useState(null);
+  console.log("0", students)
 
-  const filtered = data.filter(
-    t =>
-      t.customer.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.staff.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // Load dữ liệu từ localStorage hoặc file data.js
+  useEffect(() => {
+      setStudents(initialStudents);
 
-  const totalPages = Math.ceil(filtered.length / pageSize);
-  const currentData = filtered.slice((page - 1) * pageSize, page * pageSize);
+    // const storedData = localStorage.getItem("students");
+    // console.log(storedData)
+    // if (storedData) {
+    //   setStudents(JSON.parse(storedData));
+    // } else {
+    //   setStudents(initialStudents);
+    // }
+  }, []);
 
-  const addTransaction = (t) => {
-    const newT = {
-      id: Date.now(),
-      ...t,
-      amount: Number(t.amount),
-      date: new Date().toISOString(),
-    };
-    setData([...data, newT]);
-  };
+  // Cập nhật localStorage khi students thay đổi
+  useEffect(() => {
+    localStorage.setItem("students", JSON.stringify(students));
+  }, [students]);
 
-  const handleSelect = (id, checked) => {
-    if (id === "all") {
-      setSelected(checked ? currentData.map(d => d.id) : []);
+  // Thêm mới hoặc cập nhật
+  const handleSave = (student) => {
+    if (editingStudent) {
+      setStudents(students.map(s => s.id === editingStudent.id ? { ...student, id: editingStudent.id } : s));
     } else {
-      setSelected(checked ? [...selected, id] : selected.filter(s => s !== id));
+      setStudents([...students, { ...student, id: Date.now() }]);
     }
+    setIsFormOpen(false);
+    setEditingStudent(null);
   };
 
-  const deleteSelected = () => {
-    setData(data.filter(d => !selected.includes(d.id)));
-    setSelected([]);
+  const handleDelete = (id) => {
+    setStudents(students.filter(s => s.id !== id));
   };
+
+  const handleEdit = (student) => {
+    setEditingStudent(student);
+    setIsFormOpen(true);
+  };
+
+  const filteredStudents = students.filter(s => s.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
   return (
-    <div>
-      <Header />
-      <div className="p-6">
-        <div className="flex justify-between items-center mb-4">
-          <button onClick={() => setShowForm(true)} className="bg-blue-600 text-white px-4 py-2 rounded">
-            THÊM
-          </button>
-        </div>
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">Quản lý Sinh viên</h1>
+      <SearchBar setSearchTerm={setSearchTerm} />
+      <button 
+        className="bg-blue-500 text-white px-4 py-2 rounded mt-2"
+        onClick={() => setIsFormOpen(true)}
+      >
+        Thêm Sinh viên
+      </button>
+      <StudentTable students={students} onEdit={handleEdit} onDelete={handleDelete} />
 
-        <SearchBar searchTerm={searchTerm} onSearch={setSearchTerm} />
-        <TransactionTable data={currentData} selected={selected} onSelect={handleSelect} onDelete={deleteSelected} />
-        <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
-      </div>
-      {showForm && <TransactionForm onAdd={addTransaction} onClose={() => setShowForm(false)} />}
+      {isFormOpen && (
+        <StudentForm 
+          onSave={handleSave} 
+          onCancel={() => setIsFormOpen(false)} 
+          editingStudent={editingStudent}
+        />
+      )}
     </div>
   );
 }

@@ -1,18 +1,25 @@
-const Pagination = ({ currentPage, totalPages, onPageChange }) => {
-  const pages = [...Array(totalPages).keys()].map(i => i + 1);
+function Pagination({ page, totalPages, onChange }) {
   return (
-    <div className="flex gap-2 mt-4">
-      {pages.map(page => (
-        <button
-          key={page}
-          className={`px-3 py-1 rounded ${page === currentPage ? "bg-blue-500 text-white" : "bg-gray-100"}`}
-          onClick={() => onPageChange(page)}
-        >
-          {page}
-        </button>
-      ))}
+    <div className="flex justify-center mt-4 gap-2">
+      <button
+        onClick={() => onChange(page - 1)}
+        disabled={page === 1}
+        className="px-3 py-1 border rounded"
+      >
+        {"<"}
+      </button>
+      <span>
+        {page} / {totalPages}
+      </span>
+      <button
+        onClick={() => onChange(page + 1)}
+        disabled={page === totalPages}
+        className="px-3 py-1 border rounded"
+      >
+        {">"}
+      </button>
     </div>
   );
-};
+}
 
 export default Pagination;

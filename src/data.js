@@ -1,37 +1,8 @@
-export const transactionData = [
-  {
-    id: 1102,
-    customer: "Võ Hoài An",
-    staff: "Mai Thục Anh",
-    amount: 250000,
-    date: "2024-06-06T08:00:00",
-  },
-  {
-    id: 1199,
-    customer: "Hoàng Thị Thắng",
-    staff: "Nguyễn Văn Hồng",
-    amount: 600000,
-    date: "2024-06-06T09:03:00",
-  },
-  {
-    id: 1239,
-    customer: "Nguyễn Huy Quang",
-    staff: "Nguyễn Văn Hồng",
-    amount: 934000,
-    date: "2024-06-06T09:10:00",
-  },
-  {
-    id: 1677,
-    customer: "Huỳnh Văn Nam",
-    staff: "Mai Thục Anh",
-    amount: 150000,
-    date: "2024-06-06T09:20:00",
-  },
-  {
-    id: 1439,
-    customer: "Nguyễn Hồng Minh",
-    staff: "Mai Thục Anh",
-    amount: 354000,
-    date: "2024-06-06T09:24:00",
-  }
+// src/data.js
+const initialStudents = [
+  { id: 1, name: "Nguyễn Văn A", age: 20, gender: "Nam", dob: "2005-05-10", className: "CNTT1" },
+  { id: 2, name: "Trần Thị B", age: 21, gender: "Nữ", dob: "2004-09-15", className: "CNTT2" },
+  { id: 3, name: "Lê Văn C", age: 19, gender: "Nam", dob: "2006-01-20", className: "CNTT3" }
 ];
+
+export default initialStudents;
